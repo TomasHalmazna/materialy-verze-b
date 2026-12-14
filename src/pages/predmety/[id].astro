@@ -1,0 +1,164 @@
+---
+import Zaklad from '../../layouts/Zaklad.astro';
+import { idy, nactiMaterialy, nactiPredmety, nactiTemata, pripona, sklonuj, velikostSouboru, type Predmet } from '../../lib/data';
+import { CASY, TYPY } from '../../lib/taxonomie';
+import { url, urlKatalogu, urlSouboru } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await nactiPredmety()).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Predmet };
+const [materialy, temata] = await Promise.all([nactiMaterialy(), nactiTemata()]);
+const nazevTematu = new Map(temata.map((t) => [t.id, t.data.nazev]));
+const moje = materialy.filter((m) => idy(m.data.predmety).includes(p.id));
+
+// Témata v pořadí osnovy, za nimi ostatní témata, ke kterým má předmět materiály.
+const poradiTemat = [
+  ...new Set([...p.data.osnova.flatMap((r) => idy(r.temata)), ...temata.map((t) => t.id)]),
+].filter((t) => moje.some((m) => idy(m.data.temata).includes(t)));
+
+const soubory = moje.flatMap((m) => m.data['ke-stazeni'].map((k) => ({ m, ...k })));
+const nadpis = p.data.kod ? `${p.data.kod} ${p.data.nazev}` : p.data.nazev;
+---
+
+<Zaklad title={nadpis} description={p.data.kratce}>
+  <div class="pas pas-predmet">
+    <div class="wrap">
+      <nav class="drobecky" aria-label="Drobečková navigace">
+        <ol>
+          <li><a href={url()}>Úvod</a></li>
+          <li><a href={url('predmety/')}>Předměty</a></li>
+          <li>{p.data.stitek}</li>
+        </ol>
+      </nav>
+      <span class="stitek-stav">{p.data.stav === 'vyuka' ? 'vyučuje se' : 'připravuje se'}</span>
+      <h1>{nadpis}</h1>
+      <p class="perex">{p.data.kratce}</p>
+      <div class="pas-meta">
+        {p.data.fakulta && <span>{p.data.fakulta}</span>}
+        {p.data.semestr && <span>Semestr: {p.data.semestr}</span>}
+        {p.data.vyucujici && <span>Vyučující: {p.data.vyucujici}</span>}
+        {p.data.is && <a href={p.data.is}>Předmět v IS MU ↗</a>}
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap rozvrzeni">
+    <aside class="postranni">
+      <nav aria-label="Části stránky">
+        <a href="#anotace">Anotace</a>
+        {p.data.osnova.length > 0 && <a href="#osnova">Osnova</a>}
+        <a href="#materialy">Materiály podle témat</a>
+        {soubory.length > 0 && <a href="#ke-stazeni">Ke stažení</a>}
+      </nav>
+    </aside>
+
+    <div>
+      <section id="anotace">
+        <h2 style="margin-top:0">Anotace</h2>
+        {p.data.anotace.map((odstavec) => <p>{odstavec}</p>)}
+      </section>
+
+      {
+        p.data.osnova.length > 0 && (
+          <section id="osnova">
+            <h2>Osnova</h2>
+            <div class="tabulka-obal">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Týdny</th>
+                    <th scope="col">Obsah</th>
+                    <th scope="col">Témata</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {p.data.osnova.map((r) => (
+                    <tr>
+                      <td style="white-space:nowrap">{r.tydny}</td>
+                      <td>{r.obsah}</td>
+                      <td>
+                        <ul class="chips" style="margin:0">
+                          {idy(r.temata).map((t) => (
+                            <li>
+                              <a class="chip chip-tema" href={url(`temata/${t}/`)}>
+                                {nazevTematu.get(t)}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )
+      }
+
+      <section id="materialy">
+        <div class="sekce-hlavicka" style="margin-top:2rem">
+          <h2>Materiály podle témat</h2>
+          <a class="btn btn-obrys btn-maly" href={urlKatalogu({ predmet: p.id })}>
+            Filtrovat v katalogu ({moje.length})
+          </a>
+        </div>
+        {moje.length === 0 && <p class="muted">K předmětu zatím nejsou žádné materiály.</p>}
+        {
+          poradiTemat.map((t) => (
+            <>
+              <h3>
+                <a href={url(`temata/${t}/`)}>{nazevTematu.get(t)}</a>
+              </h3>
+              <ul class="seznam">
+                {moje
+                  .filter((m) => idy(m.data.temata).includes(t))
+                  .map((m) => (
+                    <li>
+                      <a href={url(`materialy/${m.id}/`)}>{m.data.title}</a>
+                      <ul class="chips">
+                        {m.data.typ.map((x) => (
+                          <li class="chip chip-typ">{TYPY[x]}</li>
+                        ))}
+                        {m.data.cas.map((x) => (
+                          <li class="chip chip-cas">{CASY[x]}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+              </ul>
+            </>
+          ))
+        }
+      </section>
+
+      {
+        soubory.length > 0 && (
+          <section id="ke-stazeni">
+            <h2>Ke stažení</h2>
+            <p class="muted">
+              {sklonuj(soubory.length, 'soubor', 'soubory', 'souborů')} ze všech materiálů předmětu na jednom místě.
+            </p>
+            <ul class="stazeni">
+              {soubory.map((s) => (
+                <li>
+                  <a href={urlSouboru(s.m.id, s.soubor)} download>
+                    <span class="format">{pripona(s.soubor)}</span>
+                    <span>
+                      {s.m.data.title}
+                      <small>
+                        {s.popis} · {velikostSouboru(s.m.id, s.soubor)}
+                      </small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Zaklad>

@@ -1,0 +1,88 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Titulní stránka nemá v <title> název webu dvakrát. */
+  uvod?: boolean;
+}
+
+const NAZEV_WEBU = 'Dynamika & chaos';
+const { title, description = 'Otevřené studijní materiály k deterministickým modelům, bifurkacím, chaosu a fraktálům.', uvod = false } = Astro.props;
+const titulek = uvod ? `${NAZEV_WEBU} – otevřené studijní materiály` : `${title} – ${NAZEV_WEBU}`;
+const kanonicka = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+const odkazy = [
+  { href: url('katalog/'), text: 'Katalog' },
+  { href: url('predmety/'), text: 'Předměty' },
+  { href: url('temata/'), text: 'Témata' },
+  { href: url('o-projektu/'), text: 'O projektu' },
+];
+const cesta = Astro.url.pathname;
+const aktivni = (href: string) => (cesta.startsWith(href) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{titulek}</title>
+    <meta name="description" content={description} />
+    {kanonicka && <link rel="canonical" href={kanonicka} />}
+    <meta property="og:title" content={titulek} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href={url()}>
+          <img src={url('favicon.svg')} alt="" width="28" height="28" />
+          <span>{NAZEV_WEBU}</span>
+        </a>
+        <nav class="nav-desktop" aria-label="Hlavní navigace">
+          {odkazy.map((o) => <a href={o.href} aria-current={aktivni(o.href)}>{o.text}</a>)}
+        </nav>
+        <details class="nav-mobile">
+          <summary>
+            <span aria-hidden="true">☰</span> Menu
+          </summary>
+          <nav aria-label="Hlavní navigace">
+            {odkazy.map((o) => <a href={o.href} aria-current={aktivni(o.href)}>{o.text}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="obsah">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>{NAZEV_WEBU}</strong> – otevřené studijní materiály Přírodovědecké fakulty MU.<br />
+          Vytvořeno s podporou grantu <a href="https://cerpek.muni.cz/">CERPEK MU</a>
+          <em>(doplnit číslo projektu a povinné poděkování)</em>.
+        </div>
+        <div>
+          Obsah: <a href="https://creativecommons.org/licenses/by/4.0/deed.cs">CC BY 4.0</a> ·
+          kód: MIT <em>(návrh licencí)</em><br />
+          <a href={url('o-projektu/')}>O projektu</a> · <a href={url('katalog/')}>Katalog</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../widgets/index';
+    </script>
+  </body>
+</html>

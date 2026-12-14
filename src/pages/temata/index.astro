@@ -1,0 +1,90 @@
+---
+import Zaklad from '../../layouts/Zaklad.astro';
+import { idy, nactiMaterialy, nactiPredmety, nactiTemata, sklonuj } from '../../lib/data';
+import { url, urlKatalogu } from '../../lib/url';
+
+const [materialy, predmety, temata] = await Promise.all([nactiMaterialy(), nactiPredmety(), nactiTemata()]);
+const pocet = (tema: string, predmet?: string) =>
+  materialy.filter(
+    (m) => idy(m.data.temata).includes(tema) && (!predmet || idy(m.data.predmety).includes(predmet)),
+  ).length;
+---
+
+<Zaklad title="Témata napříč předměty" description="Přehled témat a jejich pokrytí v jednotlivých předmětech.">
+  <div class="pas">
+    <div class="wrap">
+      <nav class="drobecky" aria-label="Drobečková navigace">
+        <ol><li><a href={url()}>Úvod</a></li><li>Témata</li></ol>
+      </nav>
+      <h1>Témata napříč předměty</h1>
+      <p class="perex">
+        Mnoho témat se v předmětech překrývá – rovnovážné stavy, stabilita nebo bifurkace se probírají v diskrétním i
+        spojitém čase. Tabulka ukazuje, kolik materiálů ke každému tématu nabízí který předmět. Číslo je odkaz do
+        katalogu s nastaveným filtrem.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabulka-obal">
+      <table class="matice">
+        <thead>
+          <tr>
+            <th scope="col">Téma</th>
+            {predmety.map((p) => <th scope="col" style="text-align:center">{p.data.stitek}</th>)}
+            <th scope="col" style="text-align:center">Celkem</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            temata.map((t) => (
+              <tr>
+                <th scope="row">
+                  <a href={url(`temata/${t.id}/`)}>{t.data.nazev}</a>
+                </th>
+                {predmety.map((p) => {
+                  const n = pocet(t.id, p.id);
+                  return (
+                    <td>
+                      {n > 0 ? (
+                        <a
+                          class="pocet"
+                          href={urlKatalogu({ predmet: p.id, tema: t.id })}
+                          title={`${t.data.nazev} v předmětu ${p.data.stitek}`}
+                        >
+                          {n}
+                        </a>
+                      ) : (
+                        <span class="muted">–</span>
+                      )}
+                    </td>
+                  );
+                })}
+                <td>
+                  <strong>{pocet(t.id)}</strong>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <section class="sekce">
+      <h2>Všechna témata</h2>
+      <div class="mrizka">
+        {
+          temata.map((t) => (
+            <div class="panel">
+              <h3 style="margin:0 0 0.3rem">
+                <a href={url(`temata/${t.id}/`)}>{t.data.nazev}</a>
+              </h3>
+              <p style="margin:0 0 0.4rem">{t.data.popis}</p>
+              <span class="muted">{sklonuj(pocet(t.id), 'materiál', 'materiály', 'materiálů')}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Zaklad>

@@ -1,0 +1,21 @@
+# Varianta pro GitLab Pages (např. fakultní GitLab, pokud má Pages povolené).
+# Výsledný web bude na adrese, kterou GitLab ukáže v Deploy → Pages.
+pages:
+  image: node:lts
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+  script:
+    # Adresa webu a podsložka se odvodí z CI_PAGES_URL (např. https://skupina.gitlab.io/projekt).
+    - export SITE_URL="$(echo "$CI_PAGES_URL" | sed -E 's#^(https?://[^/]+).*#\1#')"
+    - export BASE_PATH="$(echo "$CI_PAGES_URL" | sed -E 's#^https?://[^/]+##')"
+    - npm ci --cache .npm --prefer-offline
+    - npm run check
+    - npm run build
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

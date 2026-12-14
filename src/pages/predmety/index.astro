@@ -1,0 +1,29 @@
+---
+import Zaklad from '../../layouts/Zaklad.astro';
+import KartaPredmetu from '../../components/KartaPredmetu.astro';
+import { idy, nactiMaterialy, nactiPredmety } from '../../lib/data';
+import { url } from '../../lib/url';
+
+const [materialy, predmety] = await Promise.all([nactiMaterialy(), nactiPredmety()]);
+const pocet = (id: string) => materialy.filter((m) => idy(m.data.predmety).includes(id)).length;
+---
+
+<Zaklad title="Předměty" description="Předměty, ke kterým repozitář obsahuje studijní materiály.">
+  <div class="pas">
+    <div class="wrap">
+      <nav class="drobecky" aria-label="Drobečková navigace">
+        <ol><li><a href={url()}>Úvod</a></li><li>Předměty</li></ol>
+      </nav>
+      <h1>Předměty</h1>
+      <p class="perex">
+        Každý předmět má vlastní stránku s anotací, osnovou a materiály seřazenými podle témat. Jeden materiál může
+        patřit k více předmětům – nic se neduplikuje.
+      </p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mrizka mrizka-3">
+      {predmety.map((p) => <KartaPredmetu p={p} pocet={pocet(p.id)} />)}
+    </div>
+  </div>
+</Zaklad>

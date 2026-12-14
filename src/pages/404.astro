@@ -1,0 +1,15 @@
+---
+import Zaklad from '../layouts/Zaklad.astro';
+import { url } from '../lib/url';
+---
+
+<Zaklad title="Stránka nenalezena">
+  <div class="wrap" style="padding:4rem 1.25rem;text-align:center">
+    <h1>Stránka nenalezena</h1>
+    <p class="muted">Hledaná stránka neexistuje nebo byla přesunuta.</p>
+    <p>
+      <a class="btn" href={url('katalog/')}>Prohledat katalog</a>
+      <a class="btn btn-obrys" href={url()}>Na úvodní stránku</a>
+    </p>
+  </div>
+</Zaklad>

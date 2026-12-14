@@ -1,0 +1,85 @@
+---
+import Zaklad from '../../layouts/Zaklad.astro';
+import KartaMaterialu from '../../components/KartaMaterialu.astro';
+import { idy, nactiMaterialy, nactiPredmety, nactiTemata, type Tema } from '../../lib/data';
+import { CASY, type Cas } from '../../lib/taxonomie';
+import { url, urlKatalogu } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await nactiTemata()).map((t) => ({ params: { id: t.id }, props: { t } }));
+}
+
+const { t } = Astro.props as { t: Tema };
+const [materialy, predmety] = await Promise.all([nactiMaterialy(), nactiPredmety()]);
+const moje = materialy.filter((m) => idy(m.data.temata).includes(t.id));
+
+// Předmět téma pokrývá, pokud k němu má materiál nebo ho uvádí v osnově.
+const pokryvajici = predmety.filter(
+  (p) =>
+    moje.some((m) => idy(m.data.predmety).includes(p.id)) ||
+    p.data.osnova.some((r) => idy(r.temata).includes(t.id)),
+);
+const sloupce = (Object.keys(CASY) as Cas[]).map((cas) => ({
+  cas,
+  nazev: CASY[cas],
+  materialy: moje.filter((m) => m.data.cas.includes(cas)),
+}));
+---
+
+<Zaklad title={t.data.nazev} description={t.data.popis}>
+  <div class="pas">
+    <div class="wrap">
+      <nav class="drobecky" aria-label="Drobečková navigace">
+        <ol>
+          <li><a href={url()}>Úvod</a></li>
+          <li><a href={url('temata/')}>Témata</a></li>
+          <li>{t.data.nazev}</li>
+        </ol>
+      </nav>
+      <h1>{t.data.nazev}</h1>
+      <p class="perex">{t.data.popis}</p>
+      <div class="pas-meta">
+        <span>Probírá se v předmětech:</span>
+        <ul class="chips" style="margin:0">
+          {
+            pokryvajici.map((p) => (
+              <li>
+                <a class="chip chip-predmet" href={url(`predmety/${p.id}/`)}>
+                  {p.data.stitek}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={urlKatalogu({ tema: t.id })}>Otevřít v katalogu</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="muted">
+      Stejné téma se v různých předmětech objevuje v diskrétním i spojitém čase. Materiál, který obě pojetí srovnává,
+      najdete v obou sloupcích.
+    </p>
+    <div class="dva-sloupce">
+      {
+        sloupce.map((s) => (
+          <section aria-labelledby={`h-${s.cas}`}>
+            <h2 id={`h-${s.cas}`} style="margin-top:0.5rem">
+              {s.nazev} <span class="chip-pocet">({s.materialy.length})</span>
+            </h2>
+            {s.materialy.length ? (
+              <div class="mrizka">
+                {s.materialy.map((m) => (
+                  <KartaMaterialu m={m} />
+                ))}
+              </div>
+            ) : (
+              <p class="prazdny-vysledek">Zatím žádné materiály.</p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Zaklad>

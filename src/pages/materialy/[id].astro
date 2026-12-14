@@ -1,0 +1,172 @@
+---
+import { render } from 'astro:content';
+import Zaklad from '../../layouts/Zaklad.astro';
+import KartaMaterialu from '../../components/KartaMaterialu.astro';
+import NahledNotebooku from '../../components/NahledNotebooku.astro';
+import {
+  formatDatum,
+  idy,
+  nactiMaterialy,
+  nactiPredmety,
+  nactiTemata,
+  pripona,
+  souvisejici,
+  velikostSouboru,
+  type Material,
+} from '../../lib/data';
+import { CASY, TYPY, UROVNE } from '../../lib/taxonomie';
+import { url, urlSouboru } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await nactiMaterialy()).map((m) => ({ params: { id: m.id }, props: { m } }));
+}
+
+const { m } = Astro.props as { m: Material };
+const { Content, headings } = await render(m);
+const [vse, predmety, temata] = await Promise.all([nactiMaterialy(), nactiPredmety(), nactiTemata()]);
+const predmet = new Map(predmety.map((p) => [p.id, p.data.stitek]));
+const tema = new Map(temata.map((t) => [t.id, t.data.nazev]));
+const obsah = headings.filter((h) => h.depth === 2);
+const dalsi = souvisejici(m, vse);
+const d = m.data;
+---
+
+<Zaklad title={d.title} description={d.description}>
+  <div class="pas">
+    <div class="wrap">
+      <nav class="drobecky" aria-label="Drobečková navigace">
+        <ol>
+          <li><a href={url()}>Úvod</a></li>
+          <li><a href={url('katalog/')}>Katalog</a></li>
+          <li aria-current="page">{d.title}</li>
+        </ol>
+      </nav>
+      <h1>{d.title}</h1>
+      <p class="perex">{d.description}</p>
+    </div>
+  </div>
+
+  <div class="wrap rozvrzeni rozvrzeni-material">
+    <article class="prose">
+      <Content />
+      {d.notebook && <NahledNotebooku material={m.id} soubor={d.notebook} />}
+    </article>
+
+    <aside class="postranni">
+      <div class="panel">
+        <h2>O materiálu</h2>
+        <dl>
+          <dt>Předměty</dt>
+          <dd>
+            <ul class="chips">
+              {
+                idy(d.predmety).map((p) => (
+                  <li>
+                    <a class="chip chip-predmet" href={url(`predmety/${p}/`)}>
+                      {predmet.get(p)}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </dd>
+          <dt>Témata</dt>
+          <dd>
+            <ul class="chips">
+              {
+                idy(d.temata).map((t) => (
+                  <li>
+                    <a class="chip chip-tema" href={url(`temata/${t}/`)}>
+                      {tema.get(t)}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </dd>
+          <dt>Typ a čas</dt>
+          <dd>
+            <ul class="chips">
+              {d.typ.map((x) => <li class="chip chip-typ">{TYPY[x]}</li>)}
+              {d.cas.map((x) => <li class="chip chip-cas">{CASY[x]}</li>)}
+            </ul>
+          </dd>
+          <dt>Úroveň</dt>
+          <dd>{UROVNE[d.uroven]}</dd>
+          {
+            d.autori.length > 0 && (
+              <>
+                <dt>Autoři</dt>
+                <dd>{d.autori.join(', ')}</dd>
+              </>
+            )
+          }
+          {
+            d.aktualizovano && (
+              <>
+                <dt>Aktualizováno</dt>
+                <dd>{formatDatum(d.aktualizovano)}</dd>
+              </>
+            )
+          }
+        </dl>
+      </div>
+
+      {
+        d['ke-stazeni'].length > 0 && (
+          <div class="panel">
+            <h2>Ke stažení</h2>
+            <ul class="stazeni">
+              {d['ke-stazeni'].map((k) => (
+                <li>
+                  <a href={urlSouboru(m.id, k.soubor)} download>
+                    <span class="format">{pripona(k.soubor)}</span>
+                    <span>
+                      {k.popis}
+                      <small>
+                        {k.soubor} · {velikostSouboru(m.id, k.soubor)}
+                      </small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        obsah.length > 1 && (
+          <nav class="panel obsah-stranky" aria-label="Obsah stránky">
+            <h2>Obsah</h2>
+            <ol>
+              {obsah.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+              {d.notebook && (
+                <li>
+                  <a href="#nahled-notebooku">Náhled notebooku</a>
+                </li>
+              )}
+            </ol>
+          </nav>
+        )
+      }
+    </aside>
+  </div>
+
+  {
+    dalsi.length > 0 && (
+      <section class="wrap sekce" aria-labelledby="h-souvisejici">
+        <h2 id="h-souvisejici">Související materiály</h2>
+        <div class="mrizka">
+          {dalsi.map((x) => (
+            <KartaMaterialu m={x} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Zaklad>

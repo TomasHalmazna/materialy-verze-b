@@ -1,0 +1,95 @@
+# Registr předmětů. Materiály se na předmět odkazují pomocí `id`
+# (např. `predmety: [m8230]`). Neexistující id zastaví sestavení webu s chybou.
+#
+# stav: vyuka | pripravuje-se
+
+- id: m8230
+  kod: M8230
+  stitek: M8230
+  nazev: Diskrétní deterministické modely
+  kratce: Diferenční rovnice, maticové a populační modely, stabilita pevných bodů a první kroky k chaosu.
+  stav: vyuka
+  fakulta: Přírodovědecká fakulta MU
+  semestr: doplnit podle IS MU
+  vyucujici: doplnit podle IS MU
+  is: https://is.muni.cz/predmet/sci/M8230
+  anotace:
+    - >-
+      Předmět se věnuje matematickým modelům, ve kterých se stav systému mění v diskrétních časových
+      krocích – typicky populace v po sobě jdoucích sezónách, splátky úvěru nebo numerická schémata.
+      Studující se naučí sestavit a analyzovat diferenční rovnice, určit rovnovážné stavy a jejich stabilitu
+      a poznají, jak i jednoduchý nelineární model může vést ke složitému (chaotickému) chování.
+    - "Ukázkový text – nahradit anotací z IS MU."
+  osnova:
+    - tydny: "1–2"
+      obsah: Lineární diferenční rovnice 1. a 2. řádu
+      temata: [diferencni-rovnice]
+    - tydny: "3–4"
+      obsah: Systémy lineárních rovnic, maticové modely
+      temata: [linearni-systemy]
+    - tydny: "5"
+      obsah: Leslieho model, Perronova–Frobeniova věta
+      temata: [populacni-modely, linearni-systemy]
+    - tydny: "6–7"
+      obsah: "Nelineární modely: logistický, Rickerův, Bevertonův–Holtův"
+      temata: [pevne-body-a-stabilita, populacni-modely]
+    - tydny: "8"
+      obsah: Periodické body a cykly
+      temata: [periodicke-orbity]
+    - tydny: "9–10"
+      obsah: Bifurkace jednoparametrických systémů
+      temata: [bifurkace]
+    - tydny: "11–12"
+      obsah: Chaos v diskrétních modelech
+      temata: [chaos]
+
+- id: m9bcf
+  kod: M9BCF
+  stitek: M9BCF
+  nazev: Teorie bifurkací, chaos a fraktály
+  kratce: Lokální bifurkace, zdvojování periody, Ljapunovovy exponenty, podivné atraktory a fraktální dimenze.
+  stav: vyuka
+  fakulta: Přírodovědecká fakulta MU
+  semestr: doplnit podle IS MU
+  vyucujici: doplnit podle IS MU
+  is: https://is.muni.cz/predmet/sci/M9BCF
+  anotace:
+    - >-
+      Předmět ukazuje, jak se kvalitativní chování dynamických systémů mění se změnou parametrů (bifurkace),
+      co je deterministický chaos a jak jej kvantifikovat, a jak souvisí chaotická dynamika s fraktálními
+      množinami. Výklad pokrývá systémy se spojitým i diskrétním časem.
+    - "Ukázkový text – nahradit anotací z IS MU."
+  osnova:
+    - tydny: "1"
+      obsah: Dynamické systémy se spojitým a diskrétním časem
+      temata: [pevne-body-a-stabilita]
+    - tydny: "2–4"
+      obsah: "Lokální bifurkace: sedlo-uzel, transkritická, vidličková, Hopfova"
+      temata: [bifurkace]
+    - tydny: "5"
+      obsah: Zdvojování periody, Feigenbaumova univerzalita
+      temata: [periodicke-orbity, bifurkace]
+    - tydny: "6–7"
+      obsah: Chaos, citlivost na počáteční podmínky, Ljapunovovy exponenty
+      temata: [chaos]
+    - tydny: "8–9"
+      obsah: Fraktály, soběpodobnost, fraktální dimenze
+      temata: [fraktaly]
+    - tydny: "10–11"
+      obsah: Juliovy množiny a Mandelbrotova množina
+      temata: [komplexni-dynamika, fraktaly]
+
+- id: spojite-modely
+  stitek: Spojité modely
+  nazev: Spojité deterministické modely
+  kratce: Obyčejné diferenciální rovnice jako modely. Řada témat je společná s diskrétními modely – liší se jen to, jak měříme čas.
+  stav: pripravuje-se
+  fakulta: Přírodovědecká fakulta MU
+  anotace:
+    - >-
+      Modely popsané obyčejnými diferenciálními rovnicemi. Mnoho témat je společných s předmětem
+      M8230 – rovnovážné stavy, stabilita, bifurkace, chaos – mění se jen to, jak měříme čas.
+      Materiály se proto neduplikují: jeden materiál může patřit k více předmětům a filtr
+      „Čas: diskrétní / spojitý“ v katalogu je od sebe odliší.
+    - "Ukázka, jak se do repozitáře přidá další předmět – stačí jeden záznam v tomto souboru."
+  osnova: []

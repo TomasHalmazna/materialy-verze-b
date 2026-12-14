@@ -1,0 +1,123 @@
+---
+// Statický náhled Jupyter notebooku, vytvořený při sestavení webu.
+// Kód se nespouští – zobrazí se uložené výstupy (proto notebook ukládejte spuštěný).
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { Code } from 'astro/components';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import remarkRehype from 'remark-rehype';
+import rehypeKatex from 'rehype-katex';
+import rehypeStringify from 'rehype-stringify';
+import { urlSouboru } from '../lib/url';
+
+interface Props {
+  material: string;
+  soubor: string;
+}
+
+type Text = string | string[] | undefined;
+type ZobrazenyVystup = { typ: 'text'; text: string } | { typ: 'img'; src: string };
+interface Vystup {
+  output_type: string;
+  name?: string;
+  text?: Text;
+  data?: Record<string, Text>;
+  ename?: string;
+  evalue?: string;
+}
+interface Bunka {
+  cell_type: 'markdown' | 'code' | 'raw';
+  source: Text;
+  outputs?: Vystup[];
+}
+
+const { material, soubor } = Astro.props;
+const nb: { cells: Bunka[] } = JSON.parse(
+  await fs.readFile(path.resolve('public', 'materialy', material, soubor), 'utf-8'),
+);
+
+const text = (t: Text) => (Array.isArray(t) ? t.join('') : (t ?? ''));
+const markdown = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkMath)
+  .use(remarkRehype)
+  .use(rehypeKatex, { strict: false })
+  .use(rehypeStringify);
+
+// Jupyter i Quarto berou `$$…$$` i na jednom řádku s textem vzorce,
+// remark-math ale chce oddělovače `$$` na samostatných řádcích.
+const upravVzorce = (md: string) =>
+  md.replace(/\$\$([\s\S]+?)\$\$/g, (_, vzorec: string) => `\n$$\n${vzorec.trim()}\n$$\n`);
+
+const bunky = await Promise.all(
+  nb.cells.map(async (c) => {
+    const zdroj = text(c.source);
+    if (c.cell_type === 'markdown') {
+      return { typ: 'md' as const, html: String(await markdown.process(upravVzorce(zdroj))) };
+    }
+    if (c.cell_type !== 'code') return null;
+
+    // Řádky `#| ...` jsou volby pro Quarto; popisek obrázku z nich převezmeme.
+    const volby = zdroj.split('\n').filter((r) => r.startsWith('#|'));
+    const popisek = volby
+      .find((r) => r.startsWith('#| fig-cap:'))
+      ?.replace('#| fig-cap:', '')
+      .trim()
+      .replace(/^"|"$/g, '');
+    const kod = zdroj
+      .split('\n')
+      .filter((r) => !r.startsWith('#|'))
+      .join('\n')
+      .trim();
+
+    const vystupy = (c.outputs ?? []).flatMap((o): ZobrazenyVystup[] => {
+      if (o.output_type === 'stream') return [{ typ: 'text', text: text(o.text) }];
+      if (o.output_type === 'error') return [{ typ: 'text', text: `${o.ename}: ${o.evalue}` }];
+      const d = o.data ?? {};
+      if (d['image/png']) {
+        return [{ typ: 'img', src: `data:image/png;base64,${text(d['image/png']).replace(/\s/g, '')}` }];
+      }
+      if (d['image/svg+xml']) {
+        return [{ typ: 'img', src: `data:image/svg+xml;utf8,${encodeURIComponent(text(d['image/svg+xml']))}` }];
+      }
+      if (d['text/plain']) return [{ typ: 'text', text: text(d['text/plain']) }];
+      return [];
+    });
+    return { typ: 'kod' as const, kod, vystupy, popisek };
+  }),
+);
+---
+
+<section class="notebook" id="nahled-notebooku" aria-label={`Náhled notebooku ${soubor}`}>
+  <div class="notebook-hlavicka">
+    <span><strong>Náhled notebooku</strong> <code>{soubor}</code> – kód se v prohlížeči nespouští.</span>
+    <a class="btn btn-maly" href={urlSouboru(material, soubor)} download>Stáhnout .ipynb</a>
+  </div>
+  {
+    bunky.map((b) => {
+      if (!b) return null;
+      if (b.typ === 'md') return <div class="nb-bunka nb-md" set:html={b.html} />;
+      return (
+        <div class="nb-bunka nb-kod">
+          {b.kod && <Code code={b.kod} lang="python" themes={{ light: 'github-light', dark: 'github-dark' }} />}
+          {b.vystupy.map((v: ZobrazenyVystup) =>
+            v.typ === 'img' ? (
+              <figure class="nb-vystup">
+                <img src={v.src} alt={b.popisek ?? 'Výstup buňky'} loading="lazy" />
+                {b.popisek && <figcaption>{b.popisek}</figcaption>}
+              </figure>
+            ) : (
+              <div class="nb-vystup">
+                <pre>{v.text}</pre>
+              </div>
+            ),
+          )}
+        </div>
+      );
+    })
+  }
+</section>

@@ -1,0 +1,39 @@
+# Registr témat sdílených všemi předměty. Materiály se na téma odkazují pomocí `id`
+# (např. `temata: [bifurkace, chaos]`). Neexistující id zastaví sestavení webu s chybou,
+# takže se nemůže stát, že by překlep vytvořil nové „téma“.
+
+- id: diferencni-rovnice
+  nazev: Diferenční rovnice
+  popis: Rovnice pro posloupnosti tvaru xₙ₊₁ = f(xₙ) – explicitní řešení, rovnovážné stavy, lineární i nelineární případ.
+
+- id: linearni-systemy
+  nazev: Lineární systémy
+  popis: Soustavy lineárních rovnic a maticové modely; vlastní čísla určují dlouhodobé chování.
+
+- id: populacni-modely
+  nazev: Populační modely
+  popis: Modely vývoje populací – logistický, Rickerův, Bevertonův–Holtův, Leslieho a další.
+
+- id: pevne-body-a-stabilita
+  nazev: Pevné body a stabilita
+  popis: Rovnovážné stavy, linearizace a podmínky stability v diskrétním i spojitém čase.
+
+- id: periodicke-orbity
+  nazev: Periodické orbity
+  popis: Cykly a periodické body – jak vznikají a kdy jsou stabilní.
+
+- id: bifurkace
+  nazev: Bifurkace
+  popis: Kvalitativní změny chování při změně parametru – sedlo-uzel, zdvojení periody, Hopfova bifurkace.
+
+- id: chaos
+  nazev: Chaos
+  popis: Citlivost na počáteční podmínky, Ljapunovovy exponenty a podivné atraktory.
+
+- id: fraktaly
+  nazev: Fraktály
+  popis: Soběpodobné množiny a jejich neceločíselná (fraktální) dimenze.
+
+- id: komplexni-dynamika
+  nazev: Komplexní dynamika
+  popis: Iterace v komplexní rovině – Juliovy množiny a Mandelbrotova množina.

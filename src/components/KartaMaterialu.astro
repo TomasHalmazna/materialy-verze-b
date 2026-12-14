@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import { idy, type Material } from '../lib/data';
+import { CASY, TYPY } from '../lib/taxonomie';
+import { url, urlSouboru } from '../lib/url';
+
+interface Props {
+  m: Material;
+  /** Úroveň nadpisu podle kontextu stránky (kvůli přístupnosti). */
+  nadpis?: 'h2' | 'h3';
+}
+
+const { m, nadpis: Nadpis = 'h3' } = Astro.props;
+const predmety = new Map((await getCollection('predmety')).map((p) => [p.id, p.data.stitek]));
+
+const bezDiakritiky = (s: string) =>
+  s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+---
+
+<article
+  class="karta"
+  data-predmet={idy(m.data.predmety).join(' ')}
+  data-tema={idy(m.data.temata).join(' ')}
+  data-typ={m.data.typ.join(' ')}
+  data-cas={m.data.cas.join(' ')}
+  data-uroven={m.data.uroven}
+  data-text={bezDiakritiky(`${m.data.title} ${m.data.description}`)}
+>
+  <a href={url(`materialy/${m.id}/`)}>
+    <img src={urlSouboru(m.id, m.data.image)} alt="" loading="lazy" width="640" height="360" />
+    <div class="karta-telo">
+      <ul class="chips" aria-label="Předměty">
+        {idy(m.data.predmety).map((p) => <li class="chip chip-predmet">{predmety.get(p)}</li>)}
+      </ul>
+      <Nadpis>{m.data.title}</Nadpis>
+      <p>{m.data.description}</p>
+      <ul class="chips karta-paticka" aria-label="Typ a čas">
+        {m.data.typ.map((t) => <li class="chip chip-typ">{TYPY[t]}</li>)}
+        {m.data.cas.map((c) => <li class="chip chip-cas">{CASY[c]}</li>)}
+      </ul>
+    </div>
+  </a>
+</article>

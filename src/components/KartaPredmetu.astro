@@ -1,0 +1,21 @@
+---
+import type { Predmet } from '../lib/data';
+import { sklonuj } from '../lib/data';
+import { url } from '../lib/url';
+
+interface Props {
+  p: Predmet;
+  pocet: number;
+}
+
+const { p, pocet } = Astro.props;
+---
+
+<article class:list={['karta', 'karta-predmet', { planovany: p.data.stav !== 'vyuka' }]}>
+  <span class="kod">{p.data.stav === 'vyuka' ? p.data.kod : 'připravuje se'}</span>
+  <h3>
+    <a href={url(`predmety/${p.id}/`)}>{p.data.nazev}</a>
+  </h3>
+  <p>{p.data.kratce}</p>
+  <span class="pocet">{sklonuj(pocet, 'materiál', 'materiály', 'materiálů')}</span>
+</article>

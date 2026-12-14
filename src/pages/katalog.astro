@@ -1,0 +1,175 @@
+---
+import Zaklad from '../layouts/Zaklad.astro';
+import KartaMaterialu from '../components/KartaMaterialu.astro';
+import { nactiMaterialy, nactiPredmety, nactiTemata } from '../lib/data';
+import { CASY, TYPY, UROVNE } from '../lib/taxonomie';
+import { url } from '../lib/url';
+
+const [materialy, predmety, temata] = await Promise.all([nactiMaterialy(), nactiPredmety(), nactiTemata()]);
+const volby = (o: Record<string, string>) => Object.entries(o).map(([id, text]) => ({ id, text }));
+
+const fazety = [
+  {
+    klic: 'predmet',
+    nazev: 'Předmět',
+    styl: 'chip-predmet',
+    volby: predmety.map((p) => ({ id: p.id, text: p.data.kod ? `${p.data.kod} ${p.data.nazev}` : p.data.nazev })),
+  },
+  { klic: 'tema', nazev: 'Téma', styl: 'chip-tema', volby: temata.map((t) => ({ id: t.id, text: t.data.nazev })) },
+  { klic: 'typ', nazev: 'Typ materiálu', styl: 'chip-typ', volby: volby(TYPY) },
+  { klic: 'cas', nazev: 'Čas v modelu', styl: 'chip-cas', volby: volby(CASY) },
+  { klic: 'uroven', nazev: 'Úroveň', styl: 'chip-typ', volby: volby(UROVNE) },
+];
+---
+
+<Zaklad
+  title="Katalog materiálů"
+  description="Všechny studijní materiály s filtrováním podle předmětu, tématu, typu a časové povahy modelu."
+>
+  <div class="pas">
+    <div class="wrap">
+      <nav class="drobecky" aria-label="Drobečková navigace">
+        <ol><li><a href={url()}>Úvod</a></li><li>Katalog</li></ol>
+      </nav>
+      <h1>Katalog materiálů</h1>
+      <p class="perex">
+        Filtrujte podle předmětu, tématu, typu materiálu i podle toho, zda model pracuje s diskrétním, nebo spojitým
+        časem. Filtry lze kombinovat a odkaz na vyfiltrovaný výběr můžete sdílet.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap katalog">
+    <details class="filtry" open>
+      <summary>Filtry a hledání <span id="pocet-filtru"></span></summary>
+      <label for="q" class="skip-link">Hledat v materiálech</label>
+      <input id="q" class="hledani" type="search" placeholder="Hledat v názvech a popisech…" autocomplete="off" />
+      {
+        fazety.map((f) => (
+          <fieldset class="fazeta">
+            <legend>{f.nazev}</legend>
+            {f.volby.map((v) => (
+              <label>
+                <input type="checkbox" name={f.klic} value={v.id} data-styl={f.styl} data-text={v.text} />
+                <span>{v.text}</span>
+                <span class="pocet" />
+              </label>
+            ))}
+          </fieldset>
+        ))
+      }
+    </details>
+
+    <section aria-label="Výsledky">
+      <div class="vysledky-lista">
+        <strong id="stav" aria-live="polite">{materialy.length} materiálů</strong>
+        <div class="aktivni-filtry" id="aktivni"></div>
+        <button class="btn btn-obrys btn-maly" id="zrusit" type="button" hidden>Zrušit filtry</button>
+      </div>
+      <div class="mrizka" id="vysledky">
+        {materialy.map((m) => <KartaMaterialu m={m} nadpis="h2" />)}
+      </div>
+      <p class="prazdny-vysledek" id="prazdno" hidden>Zvoleným filtrům neodpovídá žádný materiál.</p>
+    </section>
+  </div>
+</Zaklad>
+
+<script>
+  // Fasetové filtrování: uvnitř jedné skupiny platí „nebo“, mezi skupinami „a zároveň“ (jako MIT OCW).
+  const FAZETY = ['predmet', 'tema', 'typ', 'cas', 'uroven'] as const;
+  type Fazeta = (typeof FAZETY)[number];
+
+  const karty = [...document.querySelectorAll<HTMLElement>('#vysledky .karta')];
+  const boxy = [...document.querySelectorAll<HTMLInputElement>('.fazeta input')];
+  const hledani = document.querySelector<HTMLInputElement>('#q')!;
+  const panel = document.querySelector<HTMLDetailsElement>('details.filtry')!;
+  const stav = document.querySelector('#stav')!;
+  const aktivni = document.querySelector('#aktivni')!;
+  const zrusit = document.querySelector<HTMLButtonElement>('#zrusit')!;
+  const prazdno = document.querySelector<HTMLElement>('#prazdno')!;
+  const pocetFiltru = document.querySelector('#pocet-filtru')!;
+
+  const norm = (s: string) =>
+    s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+  const hodnoty = (k: HTMLElement, f: Fazeta) => (k.dataset[f] ?? '').split(' ');
+  const sklonuj = (n: number) => (n === 1 ? 'materiál' : n >= 2 && n <= 4 ? 'materiály' : 'materiálů');
+
+  function vyber() {
+    const v = Object.fromEntries(FAZETY.map((f) => [f, new Set<string>()])) as Record<Fazeta, Set<string>>;
+    for (const b of boxy) if (b.checked) v[b.name as Fazeta].add(b.value);
+    return v;
+  }
+
+  function odpovida(k: HTMLElement, v: Record<Fazeta, Set<string>>, slova: string[], krome?: Fazeta) {
+    if (!slova.every((s) => k.dataset.text!.includes(s))) return false;
+    return FAZETY.every((f) => f === krome || v[f].size === 0 || hodnoty(k, f).some((h) => v[f].has(h)));
+  }
+
+  function aktualizuj(zapsatDoUrl = true) {
+    const v = vyber();
+    const slova = norm(hledani.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const k of karty) {
+      const ok = odpovida(k, v, slova);
+      k.hidden = !ok;
+      if (ok) n++;
+    }
+
+    // Počty u voleb: kolik materiálů by zbylo, kdyby se volba přidala (ostatní skupiny zůstávají).
+    for (const b of boxy) {
+      const f = b.name as Fazeta;
+      const c = karty.filter((k) => hodnoty(k, f).includes(b.value) && odpovida(k, v, slova, f)).length;
+      const label = b.closest('label')!;
+      label.querySelector('.pocet')!.textContent = String(c);
+      label.classList.toggle('prazdna', c === 0 && !b.checked);
+    }
+
+    const zaskrtnute = boxy.filter((b) => b.checked);
+    aktivni.replaceChildren(
+      ...zaskrtnute.map((b) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip ${b.dataset.styl}`;
+        btn.textContent = `${b.dataset.text} ✕`;
+        btn.title = 'Odebrat filtr';
+        btn.addEventListener('click', () => {
+          b.checked = false;
+          aktualizuj();
+        });
+        return btn;
+      }),
+    );
+    const pocet = zaskrtnute.length + (slova.length ? 1 : 0);
+    stav.textContent = pocet ? `${n} z ${karty.length} ${sklonuj(karty.length)}` : `${n} ${sklonuj(n)}`;
+    zrusit.hidden = pocet === 0;
+    prazdno.hidden = n > 0;
+    pocetFiltru.textContent = pocet ? `(${pocet})` : '';
+
+    if (zapsatDoUrl) {
+      const p = new URLSearchParams();
+      for (const f of FAZETY) if (v[f].size) p.set(f, [...v[f]].join(','));
+      if (hledani.value.trim()) p.set('q', hledani.value.trim());
+      const q = p.toString().replaceAll('%2C', ',');
+      history.replaceState(null, '', q ? `?${q}` : location.pathname);
+    }
+  }
+
+  const parametry = new URLSearchParams(location.search);
+  for (const b of boxy) b.checked = (parametry.get(b.name) ?? '').split(',').includes(b.value);
+  hledani.value = parametry.get('q') ?? '';
+
+  // Na mobilu je panel filtrů sbalený, na počítači vždy otevřený.
+  const uzky = matchMedia('(max-width: 900px)');
+  const nastavPanel = () => (panel.open = !uzky.matches);
+  nastavPanel();
+  uzky.addEventListener('change', nastavPanel);
+
+  boxy.forEach((b) => b.addEventListener('change', () => aktualizuj()));
+  hledani.addEventListener('input', () => aktualizuj());
+  zrusit.addEventListener('click', () => {
+    boxy.forEach((b) => (b.checked = false));
+    hledani.value = '';
+    aktualizuj();
+  });
+  aktualizuj(false);
+</script>

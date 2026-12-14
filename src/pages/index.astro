@@ -1,0 +1,84 @@
+---
+import Zaklad from '../layouts/Zaklad.astro';
+import KartaMaterialu from '../components/KartaMaterialu.astro';
+import KartaPredmetu from '../components/KartaPredmetu.astro';
+import { idy, nactiMaterialy, nactiPredmety, nactiTemata, sklonuj } from '../lib/data';
+import { url, urlKatalogu } from '../lib/url';
+
+const [materialy, predmety, temata] = await Promise.all([nactiMaterialy(), nactiPredmety(), nactiTemata()]);
+const pocetPredmetu = (id: string) => materialy.filter((m) => idy(m.data.predmety).includes(id)).length;
+const pocetTematu = (id: string) => materialy.filter((m) => idy(m.data.temata).includes(id)).length;
+const interaktivni = materialy.filter((m) => m.data.typ.includes('interaktivni'));
+const vyucovane = predmety.filter((p) => p.data.stav === 'vyuka').length;
+---
+
+<Zaklad title="Úvod" uvod>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Dynamika &amp; chaos</h1>
+      <p>
+        Otevřené studijní materiály k deterministickým modelům, bifurkacím, chaosu a fraktálům. Výklady, sbírky
+        příkladů, Jupyter notebooky a interaktivní vizualizace přímo v prohlížeči.
+      </p>
+      <form class="hero-hledani" action={url('katalog/')} method="get" role="search">
+        <label for="hledat" class="skip-link">Hledat v materiálech</label>
+        <input id="hledat" name="q" type="search" placeholder="Hledat, např. bifurkace, Leslie, fraktální dimenze…" />
+        <button class="btn" type="submit">Hledat</button>
+      </form>
+      <div class="hero-odkazy">
+        <a href={url('katalog/')}>Procházet katalog →</a>
+        <a href={url('temata/')}>Témata napříč předměty →</a>
+      </div>
+      <div class="hero-statistika">
+        {
+          [
+            sklonuj(materialy.length, 'materiál', 'materiály', 'materiálů'),
+            sklonuj(vyucovane, 'předmět', 'předměty', 'předmětů'),
+            sklonuj(temata.length, 'téma', 'témata', 'témat'),
+            sklonuj(interaktivni.length, 'interaktivní ukázka', 'interaktivní ukázky', 'interaktivních ukázek'),
+          ].join(' · ')
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sekce" aria-labelledby="h-predmety">
+      <div class="sekce-hlavicka">
+        <h2 id="h-predmety">Předměty</h2>
+        <a href={url('predmety/')}>Všechny předměty</a>
+      </div>
+      <div class="mrizka mrizka-3">
+        {predmety.map((p) => <KartaPredmetu p={p} pocet={pocetPredmetu(p.id)} />)}
+      </div>
+    </section>
+
+    <section class="sekce" aria-labelledby="h-temata">
+      <div class="sekce-hlavicka">
+        <h2 id="h-temata">Procházet podle tématu</h2>
+        <a href={url('temata/')}>Přehled témat</a>
+      </div>
+      <ul class="chips">
+        {
+          temata.map((t) => (
+            <li>
+              <a class="chip chip-tema" href={urlKatalogu({ tema: t.id })} style="font-size:0.95rem">
+                {t.data.nazev} <span class="chip-pocet">{pocetTematu(t.id)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="sekce" aria-labelledby="h-interaktivni">
+      <div class="sekce-hlavicka">
+        <h2 id="h-interaktivni">Interaktivní ukázky</h2>
+        <a href={urlKatalogu({ typ: 'interaktivni' })}>Všechny interaktivní</a>
+      </div>
+      <div class="mrizka">
+        {interaktivni.map((m) => <KartaMaterialu m={m} />)}
+      </div>
+    </section>
+  </div>
+</Zaklad>
