@@ -10,7 +10,7 @@ interface Props {
   uvod?: boolean;
 }
 
-const NAZEV_WEBU = 'Dynamika & chaos';
+const NAZEV_WEBU = 'Numerika & Dynamika';
 const { title, description = 'Otevřené studijní materiály k deterministickým modelům, bifurkacím, chaosu a fraktálům.', uvod = false } = Astro.props;
 const titulek = uvod ? `${NAZEV_WEBU} – otevřené studijní materiály` : `${title} – ${NAZEV_WEBU}`;
 const kanonicka = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
