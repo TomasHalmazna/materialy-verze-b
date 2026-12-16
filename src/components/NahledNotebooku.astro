@@ -16,6 +16,7 @@ import { urlSouboru } from '../lib/url';
 interface Props {
   material: string;
   soubor: string;
+  id?: string;
 }
 
 type Text = string | string[] | undefined;
@@ -34,11 +35,12 @@ interface Bunka {
   outputs?: Vystup[];
 }
 
-const { material, soubor } = Astro.props;
-const nb: { cells: Bunka[] } = JSON.parse(
+const { material, soubor, id = 'nahled-notebooku' } = Astro.props;
+const nb: { cells: Bunka[]; metadata?: { kernelspec?: { language?: string }; language_info?: { name?: string } } } = JSON.parse(
   await fs.readFile(path.resolve('public', 'materialy', material, soubor), 'utf-8'),
 );
 
+const jazyk = (nb.metadata?.kernelspec?.language ?? nb.metadata?.language_info?.name ?? 'python').toLowerCase();
 const text = (t: Text) => (Array.isArray(t) ? t.join('') : (t ?? ''));
 const markdown = unified()
   .use(remarkParse)
@@ -92,7 +94,7 @@ const bunky = await Promise.all(
 );
 ---
 
-<section class="notebook" id="nahled-notebooku" aria-label={`Náhled notebooku ${soubor}`}>
+<section class="notebook" id={id} aria-label={`Náhled notebooku ${soubor}`}>
   <div class="notebook-hlavicka">
     <span><strong>Náhled notebooku</strong> <code>{soubor}</code> – kód se v prohlížeči nespouští.</span>
     <a class="btn btn-maly" href={urlSouboru(material, soubor)} download>Stáhnout .ipynb</a>
@@ -103,7 +105,7 @@ const bunky = await Promise.all(
       if (b.typ === 'md') return <div class="nb-bunka nb-md" set:html={b.html} />;
       return (
         <div class="nb-bunka nb-kod">
-          {b.kod && <Code code={b.kod} lang="python" themes={{ light: 'github-light', dark: 'github-dark' }} />}
+          {b.kod && <Code code={b.kod} lang={jazyk as any} themes={{ light: 'github-light', dark: 'github-dark' }} />}
           {b.vystupy.map((v: ZobrazenyVystup) =>
             v.typ === 'img' ? (
               <figure class="nb-vystup">

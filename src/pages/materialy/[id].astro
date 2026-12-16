@@ -29,6 +29,11 @@ const tema = new Map(temata.map((t) => [t.id, t.data.nazev]));
 const obsah = headings.filter((h) => h.depth === 2);
 const dalsi = souvisejici(m, vse);
 const d = m.data;
+const notebooky = d.notebook.map((soubor, i) => ({
+  soubor,
+  id: i === 0 ? 'nahled-notebooku' : `nahled-notebooku-${i + 1}`,
+  nadpis: d.notebook.length > 1 ? `Náhled: ${soubor}` : 'Náhled notebooku',
+}));
 ---
 
 <Zaklad title={d.title} description={d.description}>
@@ -49,7 +54,7 @@ const d = m.data;
   <div class="wrap rozvrzeni rozvrzeni-material">
     <article class="prose">
       <Content />
-      {d.notebook && <NahledNotebooku material={m.id} soubor={d.notebook} />}
+      {notebooky.map((n) => <NahledNotebooku material={m.id} soubor={n.soubor} id={n.id} />)}
     </article>
 
     <aside class="postranni">
@@ -136,7 +141,27 @@ const d = m.data;
       }
 
       {
-        obsah.length > 1 && (
+        d.reseni && (
+          <div class="panel panel-reseni">
+            <h2>Řešení</h2>
+            {d.reseni.odkaz ? (
+              <p>
+                {d.reseni.popis ?? 'Řešení je k dispozici studentům předmětu.'}{' '}
+                <a href={d.reseni.odkaz}>Otevřít řešení ↗</a>
+                <small>Jen pro studenty s přiděleným přístupem.</small>
+              </p>
+            ) : (
+              <p>
+                {d.reseni.popis ?? 'Řešení bude zveřejněno.'}
+                <small>Zpřístupníme ho studentům předmětu.</small>
+              </p>
+            )}
+          </div>
+        )
+      }
+
+      {
+        obsah.length + notebooky.length > 1 && (
           <nav class="panel obsah-stranky" aria-label="Obsah stránky">
             <h2>Obsah</h2>
             <ol>
@@ -145,11 +170,11 @@ const d = m.data;
                   <a href={`#${h.slug}`}>{h.text}</a>
                 </li>
               ))}
-              {d.notebook && (
+              {notebooky.map((n) => (
                 <li>
-                  <a href="#nahled-notebooku">Náhled notebooku</a>
+                  <a href={`#${n.id}`}>{n.nadpis}</a>
                 </li>
-              )}
+              ))}
             </ol>
           </nav>
         )

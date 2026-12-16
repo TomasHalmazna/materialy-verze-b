@@ -1,7 +1,7 @@
 ---
 title: "Sbírka příkladů: stabilita pevných bodů"
 description: "Řešené příklady na hledání pevných bodů a cyklů jednorozměrných zobrazení a určování jejich stability, včetně neutrálního případu. Řešení lze rozbalit; k dispozici i jako PDF."
-predmety: [m8230, m9bcf]
+predmety: [m9bcf]
 temata: [pevne-body-a-stabilita, periodicke-orbity, bifurkace]
 typ: [priklady, pdf]
 cas: [diskretni]

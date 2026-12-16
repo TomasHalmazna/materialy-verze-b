@@ -1,7 +1,7 @@
 ---
 title: Bifurkační diagram a zdvojování periody
 description: "Interaktivní bifurkační diagram logistického zobrazení s přibližováním. Kaskáda zdvojení periody, Feigenbaumova konstanta a okna periodicity."
-predmety: [m9bcf, m8230]
+predmety: [m9bcf]
 temata: [bifurkace, periodicke-orbity, chaos]
 typ: [interaktivni, vyklad]
 cas: [diskretni]

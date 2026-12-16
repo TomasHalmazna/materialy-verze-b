@@ -6,6 +6,8 @@ export const TYPY = {
   priklady: 'Příklady',
   notebook: 'Notebook',
   pdf: 'PDF',
+  projekt: 'Projekt',
+  data: 'Data',
 } as const;
 
 export const CASY = {

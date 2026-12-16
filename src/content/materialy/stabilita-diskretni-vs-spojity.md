@@ -1,7 +1,7 @@
 ---
 title: "Stabilita rovnováhy: diskrétní vs. spojitý čas"
 description: "Srovnání podmínek stability a typů bifurkací pro diferenční a diferenciální rovnice. Interaktivně: jak Eulerova metoda s velkým krokem změní stabilní logistickou rovnici v chaotické zobrazení."
-predmety: [m8230, m9bcf, spojite-modely]
+predmety: [m9bcf, spojite-modely]
 temata: [pevne-body-a-stabilita, bifurkace, chaos]
 typ: [vyklad, interaktivni]
 cas: [diskretni, spojity]

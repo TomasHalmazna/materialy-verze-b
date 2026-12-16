@@ -6,7 +6,7 @@ export type Material = CollectionEntry<'materialy'>;
 export type Predmet = CollectionEntry<'predmety'>;
 export type Tema = CollectionEntry<'temata'>;
 
-const cs = new Intl.Collator('cs');
+const cs = new Intl.Collator('cs', { numeric: true });
 
 export const idy = (refs: { id: string }[]) => refs.map((r) => r.id);
 
@@ -56,7 +56,7 @@ function zkontrolujOdkazy(m: Material, pole: string, hodnoty: string[], zname: S
 }
 
 function zkontrolujSoubory(m: Material) {
-  const soubory = [m.data.image, ...m.data['ke-stazeni'].map((k) => k.soubor), m.data.notebook].filter(
+  const soubory = [m.data.image, ...m.data['ke-stazeni'].map((k) => k.soubor), ...m.data.notebook].filter(
     (s): s is string => Boolean(s),
   );
   for (const s of soubory) {
@@ -66,6 +66,9 @@ function zkontrolujSoubory(m: Material) {
     }
   }
 }
+
+export const podlePoradi = (a: Material, b: Material) =>
+  (a.data.poradi ?? Infinity) - (b.data.poradi ?? Infinity) || cs.compare(a.data.title, b.data.title);
 
 export function velikostSouboru(material: string, soubor: string): string {
   const b = fs.statSync(path.resolve('public', 'materialy', material, soubor)).size;

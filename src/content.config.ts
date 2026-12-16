@@ -52,8 +52,20 @@ const materialy = defineCollection({
     'ke-stazeni': z
       .array(z.object({ soubor: z.string(), popis: z.string() }))
       .default([]),
-    // Notebook z public/materialy/<id>/, jehož náhled (bez spouštění) se zobrazí na stránce
-    notebook: z.string().optional(),
+    // Notebook(y) z public/materialy/<id>/, jejichž náhled (bez spouštění) se zobrazí na stránce
+    notebook: z
+      .union([z.string(), z.array(z.string())])
+      .optional()
+      .transform((v) => (v === undefined ? [] : Array.isArray(v) ? v : [v])),
+    // Řešení se nezveřejňuje s materiálem; bez `odkaz` se zobrazí „Řešení bude zveřejněno“
+    reseni: z
+      .object({
+        popis: z.string().optional(),
+        odkaz: z.url().optional(),
+      })
+      .optional(),
+    // Pořadí v seznamu materiálů na stránce předmětu (menší dříve)
+    poradi: z.number().optional(),
     autori: z.array(z.string()).default([]),
     aktualizovano: z.coerce.date().optional(),
   }),

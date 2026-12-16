@@ -778,6 +778,20 @@ a.chip:hover {
   margin: 0.1rem 0 0;
 }
 
+.panel-reseni {
+  border-left: 4px solid var(--primary);
+}
+
+.panel-reseni p {
+  margin: 0;
+}
+
+.panel-reseni small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
 .stazeni {
   list-style: none;
   margin: 0;

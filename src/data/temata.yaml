@@ -37,3 +37,51 @@
 - id: komplexni-dynamika
   nazev: Komplexní dynamika
   popis: Iterace v komplexní rovině – Juliovy množiny a Mandelbrotova množina.
+
+- id: diferencni-pocet
+  nazev: Diferenční počet
+  popis: Operátor posunu a diference vpřed, pravidla pro diferenci součinu a podílu, vyšší diference, faktoriálové mocniny a diferenční tabulka.
+
+- id: sumacni-pocet
+  nazev: Sumační počet
+  popis: Neurčitá a určitá sumace jako diskrétní obdoba integrálu – teleskopické součty, sumace per partes, Stirlingova a harmonická čísla.
+
+- id: linearni-rovnice-prvniho-radu
+  nazev: Lineární rovnice prvního řádu
+  popis: Homogenní a nehomogenní lineární diferenční rovnice prvního řádu, variace konstant a rovnovážné řešení – úročení, spoření, dávkování.
+
+- id: linearni-rovnice-vyssiho-radu
+  nazev: Lineární rovnice vyššího řádu
+  popis: Fundamentální systém a Casoratián, charakteristická rovnice, násobné a komplexní kořeny, metoda neurčitých koeficientů a rezonance.
+
+- id: nelinearni-systemy
+  nazev: Nelineární autonomní systémy
+  popis: Vícerozměrná nelineární zobrazení – rovnovážné body, Jacobiho matice, nulkliny, linearizace, Juryho podmínky a stabilní trojúhelník.
+
+- id: vekove-strukturovane-modely
+  nazev: Věkově strukturované modely
+  popis: Modely s věkovými nebo vývojovými třídami – Leslieho matice, dominantní vlastní číslo, stabilní věková struktura a spektrální práh.
+
+- id: epidemiologicke-modely
+  nazev: Epidemiologické modely
+  popis: Šíření infekce v diskrétním čase – incidence a prevalence, modely SIS a SIRS, obnovovací model, reprodukční číslo a hospitalizace.
+
+- id: ekonomicke-modely
+  nazev: Ekonomické modely
+  popis: Úročení, spoření a splácení úvěru, pavučinový model trhu, Cournotův oligopol a modely prodeje a cen.
+
+- id: populacni-genetika
+  nazev: Populační genetika a evoluční hry
+  popis: Hardyho–Weinbergův zákon, selekce a mutace v diskrétních generacích, replikační dynamika a hra jestřáb–holubice.
+
+- id: odhad-parametru
+  nazev: Odhad parametrů z dat
+  popis: Propojení modelu s daty – metoda nejmenších čtverců, linearizující transformace, jednokroková rekonstrukce a volná předpověď.
+
+- id: diskretizace
+  nazev: Diskretizace a Eulerova metoda
+  popis: Přechod od diferenciálních rovnic k diferenčním – Eulerovy metody, vliv délky kroku a numericky vytvořené oscilace.
+
+- id: interakce-populaci
+  nazev: Interakce populací
+  popis: Modely více druhů nebo vývojových stadií – hostitel a parazit, konkurence, dvoustadiové populace.

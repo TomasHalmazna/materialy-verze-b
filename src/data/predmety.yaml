@@ -7,41 +7,61 @@
   kod: M8230
   stitek: M8230
   nazev: Diskrétní deterministické modely
-  kratce: Diferenční rovnice, maticové a populační modely, stabilita pevných bodů a první kroky k chaosu.
+  kratce: Diferenční a sumační počet, lineární a nelineární diferenční rovnice a systémy a diskrétní modely v biologii, ekonomii, genetice a epidemiologii.
   stav: vyuka
   fakulta: Přírodovědecká fakulta MU
-  semestr: doplnit podle IS MU
-  vyucujici: doplnit podle IS MU
+  vyucujici: doc. RNDr. Lenka Přibylová, Ph.D. (přednáška), Mgr. Lucia Kajanová, Mgr. Tomáš Halmazňa (cvičení)
   is: https://is.muni.cz/predmet/sci/M8230
   anotace:
     - >-
-      Předmět se věnuje matematickým modelům, ve kterých se stav systému mění v diskrétních časových
-      krocích – typicky populace v po sobě jdoucích sezónách, splátky úvěru nebo numerická schémata.
-      Studující se naučí sestavit a analyzovat diferenční rovnice, určit rovnovážné stavy a jejich stabilitu
-      a poznají, jak i jednoduchý nelineární model může vést ke složitému (chaotickému) chování.
-    - "Ukázkový text – nahradit anotací z IS MU."
+      Předmět má poskytnout základní přehled o teorii diferenčních rovnic. Student bude schopen najít
+      explicitní řešení lineární rovnice, lineárního autonomního systému a rovnic transformovatelných
+      na lineární. Seznámí se se základními kvalitativními metodami pro vyšetřování autonomních rovnic
+      a systémů. Seznámí se se základními diskrétními deterministickými modely v biologii a ekonomii.
+    - >-
+      Cvičení jsou zaměřena jak na analytické řešení úloh, tak na numerické experimenty a práci
+      s počítačem. Materiály k nim jsou připraveny ve třech variantách – pro Python, R a MATLAB
+      (Jupyter notebooky a Live Scripty); jazyk si lze zvolit podle vlastních preferencí.
   osnova:
-    - tydny: "1–2"
-      obsah: Lineární diferenční rovnice 1. a 2. řádu
-      temata: [diferencni-rovnice]
-    - tydny: "3–4"
-      obsah: Systémy lineárních rovnic, maticové modely
-      temata: [linearni-systemy]
+    - tydny: "1"
+      obsah: "Úvod: diskrétní čas a deterministický model"
+      temata: [diferencni-rovnice, populacni-modely]
+    - tydny: "2"
+      obsah: Diferenční počet – základní operátory
+      temata: [diferencni-pocet]
+    - tydny: "3"
+      obsah: Diferenční počet – pokračování
+      temata: [diferencni-pocet]
+    - tydny: "4"
+      obsah: Sumační počet
+      temata: [sumacni-pocet]
     - tydny: "5"
-      obsah: Leslieho model, Perronova–Frobeniova věta
-      temata: [populacni-modely, linearni-systemy]
-    - tydny: "6–7"
-      obsah: "Nelineární modely: logistický, Rickerův, Bevertonův–Holtův"
-      temata: [pevne-body-a-stabilita, populacni-modely]
+      obsah: Diferenční rovnice 1. řádu
+      temata: [linearni-rovnice-prvniho-radu]
+    - tydny: "6"
+      obsah: Lineární rovnice vyššího řádu
+      temata: [linearni-rovnice-vyssiho-radu]
+    - tydny: "7"
+      obsah: Lineární systémy prvního řádu
+      temata: [linearni-systemy, vekove-strukturovane-modely]
     - tydny: "8"
-      obsah: Periodické body a cykly
-      temata: [periodicke-orbity]
-    - tydny: "9–10"
-      obsah: Bifurkace jednoparametrických systémů
-      temata: [bifurkace]
-    - tydny: "11–12"
-      obsah: Chaos v diskrétních modelech
-      temata: [chaos]
+      obsah: Nelineární diferenční rovnice 1D – stabilita a linearizace
+      temata: [pevne-body-a-stabilita, periodicke-orbity]
+    - tydny: "9"
+      obsah: Nelineární autonomní systémy (2D)
+      temata: [nelinearni-systemy]
+    - tydny: "10"
+      obsah: Aplikace – modelování růstu
+      temata: [populacni-modely, diskretizace, odhad-parametru]
+    - tydny: "11"
+      obsah: Aplikace – ekonomie a genetika
+      temata: [ekonomicke-modely, populacni-genetika]
+    - tydny: "12"
+      obsah: Aplikace – epidemiologie
+      temata: [epidemiologicke-modely, vekove-strukturovane-modely]
+    - tydny: "13"
+      obsah: Aplikace a metody odhadu
+      temata: [odhad-parametru]
 
 - id: m9bcf
   kod: M9BCF

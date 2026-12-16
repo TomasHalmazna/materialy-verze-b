@@ -1,6 +1,6 @@
 ---
 import Zaklad from '../../layouts/Zaklad.astro';
-import { idy, nactiMaterialy, nactiPredmety, nactiTemata, pripona, sklonuj, velikostSouboru, type Predmet } from '../../lib/data';
+import { idy, nactiMaterialy, nactiPredmety, nactiTemata, podlePoradi, pripona, sklonuj, velikostSouboru, type Predmet } from '../../lib/data';
 import { CASY, TYPY } from '../../lib/taxonomie';
 import { url, urlKatalogu, urlSouboru } from '../../lib/url';
 
@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { p } = Astro.props as { p: Predmet };
 const [materialy, temata] = await Promise.all([nactiMaterialy(), nactiTemata()]);
 const nazevTematu = new Map(temata.map((t) => [t.id, t.data.nazev]));
-const moje = materialy.filter((m) => idy(m.data.predmety).includes(p.id));
+const moje = materialy.filter((m) => idy(m.data.predmety).includes(p.id)).sort(podlePoradi);
 
 // Témata v pořadí osnovy, za nimi ostatní témata, ke kterým má předmět materiály.
 const poradiTemat = [
@@ -49,6 +49,7 @@ const nadpis = p.data.kod ? `${p.data.kod} ${p.data.nazev}` : p.data.nazev;
       <nav aria-label="Části stránky">
         <a href="#anotace">Anotace</a>
         {p.data.osnova.length > 0 && <a href="#osnova">Osnova</a>}
+        {moje.length > 0 && <a href="#prehled">Přehled materiálů</a>}
         <a href="#materialy">Materiály podle témat</a>
         {soubory.length > 0 && <a href="#ke-stazeni">Ke stažení</a>}
       </nav>
@@ -68,7 +69,7 @@ const nadpis = p.data.kod ? `${p.data.kod} ${p.data.nazev}` : p.data.nazev;
               <table>
                 <thead>
                   <tr>
-                    <th scope="col">Týdny</th>
+                    <th scope="col">Část</th>
                     <th scope="col">Obsah</th>
                     <th scope="col">Témata</th>
                   </tr>
@@ -94,6 +95,26 @@ const nadpis = p.data.kod ? `${p.data.kod} ${p.data.nazev}` : p.data.nazev;
                 </tbody>
               </table>
             </div>
+          </section>
+        )
+      }
+
+      {
+        moje.length > 0 && (
+          <section id="prehled">
+            <h2>Přehled materiálů</h2>
+            <ul class="seznam">
+              {moje.map((m) => (
+                <li>
+                  <a href={url(`materialy/${m.id}/`)}>{m.data.title}</a>
+                  <ul class="chips">
+                    {m.data.typ.map((x) => (
+                      <li class="chip chip-typ">{TYPY[x]}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
           </section>
         )
       }

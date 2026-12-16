@@ -1,7 +1,7 @@
 ---
 title: Logistické zobrazení a pavučinový diagram
 description: "Interaktivní průzkum iterací logistického zobrazení: pevné body, jejich stabilita, cykly a cesta k chaosu."
-predmety: [m8230, m9bcf]
+predmety: [m9bcf]
 temata: [diferencni-rovnice, pevne-body-a-stabilita, periodicke-orbity]
 typ: [interaktivni, vyklad]
 cas: [diskretni]

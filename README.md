@@ -33,6 +33,8 @@ src/styles/global.css            vzhled
    název bez diakritiky a mezer a zároveň část adresy: `/materialy/<id>/`.
 2. Soubory k materiálu dejte do `public/materialy/<id>/` – vždy `nahled.png`
    (cca 600 × 340 px, obrázek do katalogu), dále PDF, notebooky apod.
+   Soubory složek `m8230-*` ukládá git bajtově beze změny (bez převodu konců
+   řádků, viz `.gitattributes`); pro další předmět tam přidejte obdobný řádek.
 3. Vyplňte hlavičku:
 
    ```yaml
@@ -41,23 +43,33 @@ src/styles/global.css            vzhled
    description: "Jedna až dvě věty do katalogu (max. 320 znaků)."
    predmety: [m8230, m9bcf]          # id ze src/data/predmety.yaml
    temata: [bifurkace, chaos]        # id ze src/data/temata.yaml
-   typ: [vyklad, interaktivni]       # interaktivni | vyklad | priklady | notebook | pdf
+   typ: [vyklad, interaktivni]       # interaktivni | vyklad | priklady | notebook | pdf | projekt | data
    cas: [diskretni]                  # diskretni | spojity
    uroven: zakladni                  # zakladni | pokrocila
+   poradi: 3                         # volitelné – pořadí na stránce předmětu (např. číslo cvičení)
    ke-stazeni:                       # volitelné – tlačítka ke stažení
      - soubor: muj-notebook.ipynb    #   soubor z public/materialy/<id>/
        popis: Jupyter notebook (.ipynb)
-   notebook: muj-notebook.ipynb      # volitelné – náhled notebooku na stránce
+   notebook: muj-notebook.ipynb      # volitelné – náhled notebooku; více náhledů: [a.ipynb, b.ipynb]
+   reseni: {}                        # volitelné – panel „Řešení“ (viz níže)
    autori: [Jméno Příjmení]
    aktualizovano: 2026-12-01
    ---
    ```
 
+   Panel **Řešení**: `reseni: {}` zobrazí „Řešení bude zveřejněno.“; s odkazem
+   `reseni: {odkaz: "https://…", popis: "…"}` vede tlačítko na řešení uložené
+   mimo veřejný web (např. v soukromém repozitáři). Soubory s řešením do
+   `public/` nikdy nedávejte – vše, co je tam, je veřejné.
+
 4. Hotovo – katalog, stránky předmětů i témat se aktualizují samy.
 
 **Témata** (`src/data/temata.yaml`): `diferencni-rovnice` · `linearni-systemy` ·
 `populacni-modely` · `pevne-body-a-stabilita` · `periodicke-orbity` · `bifurkace` ·
-`chaos` · `fraktaly` · `komplexni-dynamika`
+`chaos` · `fraktaly` · `komplexni-dynamika` · `diferencni-pocet` · `sumacni-pocet` ·
+`linearni-rovnice-prvniho-radu` · `linearni-rovnice-vyssiho-radu` · `nelinearni-systemy` ·
+`vekove-strukturovane-modely` · `epidemiologicke-modely` · `ekonomicke-modely` ·
+`populacni-genetika` · `odhad-parametru` · `diskretizace` · `interakce-populaci`
 
 ### Jak přidat téma nebo předmět
 
@@ -75,7 +87,7 @@ src/styles/global.css            vzhled
 | vzorce | LaTeX mezi `$…$` nebo `$$…$$` (u `$$` dejte značky na samostatné řádky) |
 | skrývané řešení | `<details class="reseni"><summary>Řešení</summary> … </details>` (prázdný řádek za `<summary>` i před `</details>`) – viz `stabilita-priklady.md` |
 | PDF ke stažení | soubor do `public/materialy/<id>/` a uvést v `ke-stazeni` |
-| notebook ke stažení + náhled na webu | notebook uložit **se spuštěnými výstupy**, uvést v `ke-stazeni` i v `notebook:` – viz `leslieho-model.md` |
+| notebook ke stažení + náhled na webu | notebook uložit **se spuštěnými výstupy**, uvést v `ke-stazeni` i v `notebook:` – viz `m8230-cviceni-02.md` |
 | interaktivní graf | vložit značku ukázky (viz níže) |
 
 Notebook se na webu nespouští. Při sestavení se z něj vytvoří statický náhled
