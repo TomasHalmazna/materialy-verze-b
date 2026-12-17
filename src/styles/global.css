@@ -718,7 +718,7 @@ a.chip:hover {
 }
 
 .rozvrzeni-material {
-  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-columns: minmax(0, 1fr) 22rem;
 }
 
 .postranni {
@@ -727,8 +727,16 @@ a.chip:hover {
   font-size: 0.93rem;
 }
 
+/* Panel u materiálu roluje se stránkou; přichycený zůstane jen obsah stránky. */
+.rozvrzeni-material .postranni {
+  position: static;
+  align-self: stretch;
+}
+
 @media (min-width: 901px) {
-  .rozvrzeni-material .postranni {
+  .rozvrzeni-material .obsah-stranky {
+    position: sticky;
+    top: 4.5rem;
     max-height: calc(100vh - 5.5rem);
     overflow-y: auto;
   }
@@ -816,6 +824,9 @@ a.chip:hover {
 }
 
 .stazeni .format {
+  flex: none;
+  min-width: 4.2em;
+  text-align: center;
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.15rem 0.35rem;
@@ -824,9 +835,14 @@ a.chip:hover {
   color: #fff;
 }
 
+.stazeni a > span:last-child {
+  min-width: 0;
+}
+
 .stazeni small {
   display: block;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .obsah-stranky ol {
