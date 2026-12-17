@@ -11,7 +11,7 @@ ke-stazeni:
   - soubor: M8230_12_cviceni_zadani.pdf
     popis: "Zadání cvičení (PDF)"
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Nelineární autonomní systémy v aplikacích – epidemie SIS se zákonem zachování a redukcí dimenze, zjednodušený model HIV a účinnost léčby a Cournotův tripol.

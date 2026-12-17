@@ -18,7 +18,7 @@ ke-stazeni:
     popis: "Live Script – MATLAB (.mlx)"
 notebook: M8230_cviko_3_diferencni_tabulka_MNC_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Součinové a podílové pravidlo pro diferenci, rekonstrukce posloupnosti z diferencí, diferenční tabulka a faktoriálové mocniny. K dispozici jsou varianty pro Python, R a MATLAB.

@@ -18,7 +18,7 @@ ke-stazeni:
     popis: "Live Script – MATLAB (.mlx)"
 notebook: M8230_cviko_6_Eulerova_metoda_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Volba vhodné metody pro výpočet sumy, sumace per partes (lineární faktor krát geometrická posloupnost, harmonická čísla, logaritmus, opakovaná sumace per partes) a dvojitá suma. K dispozici jsou varianty pro Python, R a MATLAB.

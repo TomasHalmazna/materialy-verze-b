@@ -18,7 +18,7 @@ ke-stazeni:
     popis: "Live Script – MATLAB (.mlx)"
 notebook: M8230_7_cviko_linearni_diferencni_rovnice_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Homogenní a nehomogenní lineární rovnice prvního řádu, stabilita a krajní případy, proměnné koeficienty, rezonance, variace konstant a aplikace – pravidelné spoření, radioaktivní rozpad a splácení úvěru. K dispozici jsou varianty pro Python, R a MATLAB.

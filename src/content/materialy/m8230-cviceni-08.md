@@ -18,7 +18,7 @@ ke-stazeni:
     popis: "Miniprojekt – MATLAB (.mlx)"
 notebook: M8230_badatelsky_miniprojekt_BH.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Lineární rovnice druhého řádu s konstantními koeficienty – dva různé reálné kořeny, dvojnásobný kořen, komplexně sdružené kořeny, nehomogenní rovnice bez rezonance a s rezonancí. Druhou částí cvičení je badatelský miniprojekt. K dispozici jsou varianty pro Python, R a MATLAB.

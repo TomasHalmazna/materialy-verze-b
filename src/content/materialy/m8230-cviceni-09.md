@@ -11,7 +11,7 @@ ke-stazeni:
   - soubor: M8230_9_cviceni_zadani.pdf
     popis: "Zadání cvičení (PDF)"
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Lineární rovnice vyššího řádu (rovnice třetího řádu, sestavení rovnice ze známého řešení nebo z prvních členů posloupnosti, polynomiální pravá strana) a lineární systémy prvního řádu (diagonalizovatelná symetrická matice, Jordanův blok, rotace a škálování, převod rovnice druhého řádu na systém a zpět, trojúhelníkový a nehomogenní diagonální systém).

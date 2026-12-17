@@ -11,7 +11,7 @@ ke-stazeni:
   - soubor: M8230_4_cviceni_zadani.pdf
     popis: "Zadání cvičení (PDF)"
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Převody mezi bázemi mocnin a faktoriálových mocnin, neurčité sumy (antidiference), racionální posloupnosti, logaritmus a harmonická čísla, teleskopické a mocninné sumy. K převodům se hodí [tabulky Stirlingových čísel](../m8230-prednaska/M8230-Stirlingova_cisla.pdf) a [tabulka vzorců](../m8230-prednaska/M8230_vzorce.pdf) z [přednášky](../m8230-prednaska/).

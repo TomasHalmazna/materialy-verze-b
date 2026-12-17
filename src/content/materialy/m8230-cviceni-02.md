@@ -18,7 +18,7 @@ ke-stazeni:
     popis: "Live Script – MATLAB (.mlx)"
 notebook: M8230_cviko_2_posloupnosti_diference_monotonnost_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Posloupnost jako funkce diskrétního času: dopředná diference, klesající faktoriálová mocnina, vyšší diference, konečný posun a monotonie. K dispozici jsou varianty pro Python, R a MATLAB.

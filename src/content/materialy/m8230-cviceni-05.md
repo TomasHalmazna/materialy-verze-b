@@ -20,7 +20,7 @@ ke-stazeni:
     popis: "Data COVID-19 k notebooku (CSV)"
 notebook: M8230_cviko_5_aplikace_covid_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Výpočet určitých součtů – racionální teleskopické, geometrické a goniometrické součty, logaritmy a harmonická čísla – a jejich použití na časová data. K dispozici jsou varianty pro Python, R a MATLAB.

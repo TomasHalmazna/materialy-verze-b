@@ -16,7 +16,7 @@ ke-stazeni:
     popis: "Live Script – MATLAB (.mlx)"
 notebook: 1_cv_M8230_modely_rustu_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Úvodní cvičení – motivační příklad diskrétního dynamického modelu, práce s připravenými skripty a základní interpretace výsledků. Cvičení nemá samostatné zadání v PDF, pracuje se přímo v notebooku. K dispozici jsou varianty pro Python, R a MATLAB.

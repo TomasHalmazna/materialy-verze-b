@@ -11,7 +11,7 @@ ke-stazeni:
   - soubor: M8230_11_cviceni_zadani.pdf
     popis: "Zadání cvičení (PDF)"
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Nelineární autonomní systémy v populační dynamice – hostitel a parazit, dvě životní stadia s hustotně závislým přírůstkem mladých jedinců a parametrická konkurence.

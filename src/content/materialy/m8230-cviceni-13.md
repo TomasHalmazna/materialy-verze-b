@@ -21,7 +21,7 @@ ke-stazeni:
   - soubor: covid_ukazka_100.csv
     popis: "Ukázka 100 anonymizovaných záznamů (CSV)"
 notebook: M8230_cviceni_3vekove_reseni.ipynb
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Tři věkové skupiny, pětidenní generační profil, kontaktní matice podle Berec et al. Cílem je

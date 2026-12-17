@@ -18,7 +18,7 @@ ke-stazeni:
     popis: "Live Script – MATLAB (.mlx)"
 notebook: M8230_cv_10_cobweb_python.ipynb
 reseni: {}
-autori: ["Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
+autori: ["doc. RNDr. Lenka Přibylová, Ph.D.", "Mgr. Lucia Kajanová", "Mgr. Tomáš Halmazňa"]
 ---
 
 Nelineární autonomní rovnice prvního řádu na populačních modelech – Rickerův model rybí populace, Hassellův model hustotní regulace a Gompertzův typ růstu – a grafická iterace pomocí pavučinového diagramu. K dispozici jsou varianty pro Python, R a MATLAB.
