@@ -1,3 +1,7 @@
+> **Repozitář byl přesunut na GitLab Masarykovy univerzity:** <https://gitlab.ics.muni.cz/ndteam/nudy>
+> Web se studijními materiály je nově na <https://ndteam.gitlab-pages.ics.muni.cz/nudy/>.
+> Tento repozitář je archivovaný a dál se neaktualizuje.
+
 # Návrh B – katalog studijních materiálů v Astro
 
 Statický web postavený na frameworku [Astro](https://astro.build) ve stylu
